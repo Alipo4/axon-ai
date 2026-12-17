@@ -1,1 +1,100 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AXON — Market Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#080d16;--panel:#101927;--panel2:#0d1521;--line:#223146;--txt:#e8eef8;--muted:#91a1b7;--cyan:#45d7e8;--green:#32d296;--red:#ff6b78;--gold:#e7bb67}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#18304a 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:#080e18d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+main{max-width:1440px;margin:auto;padding:28px 4% 55px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:2px}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.heading h1{font-size:27px;margin:9px 0 4px}.muted{color:var(--muted);font-size:12px;line-height:1.9}
+.btn{border:1px solid #2c465c;background:#142437;color:var(--txt);border-radius:8px;padding:10px 15px;cursor:pointer;font:inherit;font-size:12px}.btn:hover{border-color:var(--cyan)}.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.panel,.metric{background:linear-gradient(145deg,#121e2d,#0c1420);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-size:22px;font-weight:700;margin:13px 0 6px;direction:ltr;text-align:right}.change{font-size:11px;direction:ltr;text-align:right}.positive{color:var(--green)}.negative{color:var(--red)}.neutral{color:var(--gold)}
+.section{margin-top:20px}.section-title{font-size:14px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:9px}.section-title:before{content:"";width:3px;height:17px;background:var(--cyan);border-radius:3px}
+.two{display:grid;grid-template-columns:1.7fr 1fr;gap:13px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel-head strong{font-size:13px}.tag{font-size:10px;color:var(--cyan);border:1px solid #285064;padding:5px 8px;border-radius:20px}
+canvas{max-height:270px}.asset{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1e2b3c;gap:8px}.asset:last-child{border:0}.coin{display:flex;align-items:center;gap:9px}.coinicon{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#1a2a3d;font-size:11px;font-weight:bold;color:var(--cyan)}.coinname{font-size:12px;font-weight:bold}.coinsym{font-size:10px;color:var(--muted);margin-top:4px}.price{font-size:12px;direction:ltr;text-align:left}.small{font-size:10px;color:var(--muted);margin-top:4px}
+.indicator{padding:12px 0;border-bottom:1px solid #1e2b3c}.indicator:last-child{border:0}.indicator-top{display:flex;justify-content:space-between;font-size:11px}.bar{height:5px;background:#1b2b3d;border-radius:10px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2c8eaa,var(--cyan));border-radius:10px}
+.table{width:100%;border-collapse:collapse;font-size:11px}.table th,.table td{padding:12px 8px;border-bottom:1px solid #1e2b3c;text-align:right}.table th{color:var(--muted);font-weight:400}.table td:last-child,.table th:last-child{direction:ltr;text-align:left}
+.note{border:1px solid #55472b;background:#211d14;color:#d9c18c;padding:12px;border-radius:9px;font-size:11px;line-height:1.9;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:20px 4%;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#error{color:var(--gold);font-size:11px;margin-top:8px;line-height:1.8}.loading{color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.heading h1{font-size:22px}}
+@media(max-width:420px){main{padding:20px 4%}.metric{padding:13px}.metric .value{font-size:18px}.grid{gap:8px}header{padding:0 4%}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">AX<span>O</span>N</div><div class="subbrand">MARKET INTELLIGENCE TERMINAL</div></div><div class="status"><i class="dot"></i><span id="status">در حال اتصال به منابع داده</span></div></header>
+<main>
+<div class="heading"><div><div class="eyebrow">LIVE MARKET MONITOR / 01</div><h1>مرکز هوشمندی بازار</h1><div class="muted">پایش داده‌های عمومی بازار رمزارز و شاخص‌های محاسباتی — بدون اجرای معامله</div></div><button class="btn" id="refresh">↻ بروزرسانی داده‌ها</button></div>
+<div class="grid">
+<div class="metric"><div class="label">بیت‌کوین · BTC</div><div class="value" id="btc">—</div><div class="change" id="btcchg">در انتظار داده</div></div>
+<div class="metric"><div class="label">اتریوم · ETH</div><div class="value" id="eth">—</div><div class="change" id="ethchg">در انتظار داده</div></div>
+<div class="metric"><div class="label">سولانا · SOL</div><div class="value" id="sol">—</div><div class="change" id="solchg">در انتظار داده</div></div>
+<div class="metric"><div class="label">ارزش کل بازار رمزارز</div><div class="value" id="mcap">—</div><div class="change" id="mcapchg">منبع: CoinGecko</div></div>
+</div>
+<div class="section two">
+<div class="panel"><div class="panel-head"><strong>روند قیمت سولانا — ۷ روز</strong><span class="tag">داده تاریخی واقعی</span></div><canvas id="chart"></canvas><div id="error"></div></div>
+<div class="panel"><div class="panel-head"><strong>نمای کلی دارایی‌ها</strong><span class="tag">USD</span></div><div id="assets"><div class="loading">در حال دریافت داده‌ها…</div></div></div>
+</div>
+<div class="section three">
+<div class="panel"><div class="panel-head"><strong>شاخص بازده ۷ روزه SOL</strong><span class="tag">محاسباتی</span></div><div class="value" id="return7">—</div><div class="muted">تغییر قیمت نسبت به ابتدای بازه ۷ روزه، بر اساس داده دریافتی.</div></div>
+<div class="panel"><div class="panel-head"><strong>میانگین متحرک ۷ روزه</strong><span class="tag">SMA · ساده</span></div><div class="value" id="sma">—</div><div class="muted">میانگین قیمت‌های روزانه در بازه موجود؛ ابزار توصیفی، نه پیش‌بینی.</div></div>
+<div class="panel"><div class="panel-head"><strong>نوسان تاریخی ۷ روزه</strong><span class="tag">Volatility</span></div><div class="value" id="vol">—</div><div class="muted">انحراف معیار بازده روزانه در نمونه موجود؛ تضمینی برای آینده نیست.</div></div>
+</div>
+<div class="section two">
+<div class="panel"><div class="panel-head"><strong>وضعیت شبکه سولانا</strong><span class="tag">Solana Mainnet RPC</span></div>
+<div class="indicator"><div class="indicator-top"><span>آخرین Slot مشاهده‌شده</span><b id="slot">—</b></div></div>
+<div class="indicator"><div class="indicator-top"><span>شماره Epoch</span><b id="epoch">—</b></div></div>
+<div class="indicator"><div class="indicator-top"><span>ارتفاع پیشرفت Epoch</span><b id="progress">—</b></div><div class="bar"><i id="progressbar" style="width:0%"></i></div></div>
+<div class="muted" id="rpcstatus">در انتظار پاسخ RPC عمومی سولانا.</div></div>
+<div class="panel"><div class="panel-head"><strong>کیفیت و شفافیت داده</strong><span class="tag">DATA HEALTH</span></div>
+<div class="indicator"><div class="indicator-top"><span>منبع قیمت و بازار</span><b>CoinGecko API</b></div></div>
+<div class="indicator"><div class="indicator-top"><span>منبع اطلاعات شبکه</span><b>Solana RPC</b></div></div>
+<div class="indicator"><div class="indicator-top"><span>آخرین دریافت موفق</span><b id="updated">—</b></div></div>
+<div class="indicator"><div class="indicator-top"><span>وضعیت داده</span><b id="health" class="neutral">در حال بررسی</b></div></div></div>
+</div>
+<div class="note">این داشبورد برای مشاهده و آموزش تحلیل داده طراحی شده است. شاخص‌ها صرفاً توصیفی‌اند و سیگنال خریدوفروش، پیش‌بینی قطعی یا توصیه سرمایه‌گذاری نیستند. اطلاعات فقط در صورت دریافت موفق از API نمایش داده می‌شوند؛ در صورت محدودیت یا قطعی سرویس، مقدار ساختگی جایگزین نخواهد شد.</div>
+</main>
+<footer><span>AXON · READ-ONLY MARKET RESEARCH</span><span>داده‌ها ممکن است با تأخیر یا محدودیت API همراه باشند.</span></footer>
+<script>
+const $=id=>document.getElementById(id);let chart;
+const fmt=n=>Number.isFinite(n)?'$'+n.toLocaleString('en-US',{maximumFractionDigits:n<1?5:2}):'—';
+const pct=n=>Number.isFinite(n)?(n>=0?'+':'')+n.toFixed(2)+'%':'—';
+function setChange(id,n){$(id).textContent=pct(n);$(id).className='change '+(n>0?'positive':n<0?'negative':'neutral')}
+async function getJSON(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function market(){
+ $('status').textContent='در حال دریافت داده';$('health').textContent='در حال دریافت';
+ try{
+ const [m,history]=await Promise.all([
+ getJSON('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,solana&price_change_percentage=24h&sparkline=false'),
+ getJSON('https://api.coingecko.com/api/v3/coins/solana/market_chart?vs_currency=usd&days=7&interval=daily')
+ ]);
+ const by=Object.fromEntries(m.map(x=>[x.id,x]));
+ for(const [id,key] of [['bitcoin','btc'],['ethereum','eth'],['solana','sol']]){
+ const a=by[id];$(key).textContent=fmt(a.current_price);setChange(key+'chg',a.price_change_percentage_24h_in_currency);
+ }
+ const total=m.reduce((s,x)=>s+(x.market_cap||0),0);$('mcap').textContent='—';$('mcapchg').textContent='برای ارزش کل بازار، داده تجمیعی جداگانه لازم است';
+ $('assets').innerHTML=m.map(a=>`<div class="asset"><div class="coin"><div class="coinicon">${a.symbol.toUpperCase()}</div><div><div class="coinname">${a.name}</div><div class="coinsym">${a.symbol.toUpperCase()}</div></div></div><div><div class="price">${fmt(a.current_price)}</div><div class="small ${a.price_change_percentage_24h_in_currency>=0?'positive':'negative'}">${pct(a.price_change_percentage_24h_in_currency)} · 24h</div></div></div>`).join('');
+ const pts=history.prices||[],daily={};pts.forEach(p=>{const d=new Date(p[0]).toLocaleDateString('fa-IR',{month:'2-digit',day:'2-digit'});daily[d]=p[1]});
+ const vals=Object.values(daily),labels=Object.keys(daily),first=vals[0],last=vals[vals.length-1];
+ const r=(last/first-1)*100,mean=vals.reduce((a,b)=>a+b,0)/vals.length;
+ const rets=vals.slice(1).map((v,i)=>(v/vals[i]-1)*100);const avg=rets.reduce((a,b)=>a+b,0)/Math.max(1,rets.length);
+ const vol=Math.sqrt(rets.reduce((s,x)=>s+(x-avg)**2,0)/Math.max(1,rets.length));
+ $('return7').textContent=pct(r);$('return7').className='value '+(r>=0?'positive':'negative');$('sma').textContent=fmt(mean);$('vol').textContent=vol.toFixed(2)+'%';
+ if(chart)chart.destroy();chart=new Chart($('chart'),{type:'line',data:{labels,datasets:[{data:vals,borderColor:'#45d7e8',backgroundColor:'rgba(69,215,232,.09)',fill:true,tension:.3,pointRadius:2,borderWidth:2}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#91a1b7'},grid:{color:'#1d2b3c'}},y:{ticks:{color:'#91a1b7',callback:v=>'$'+v.toLocaleString()},grid:{color:'#1d2b3c'}}}}});
+ $('updated').textContent=new Date().toLocaleTimeString('fa-IR');$('health').textContent='دریافت موفق';$('health').className='positive';$('status').textContent='داده بازار دریافت شد';$('error').textContent='قیمت‌ها از API عمومی CoinGecko دریافت شده‌اند؛ ممکن است محدودیت نرخ درخواست اعمال شود.';
+ }catch(e){$('status').textContent='خطا در دریافت داده';$('health').textContent='داده در دسترس نیست';$('health').className='negative';$('error').textContent='دریافت داده بازار ناموفق بود: '+e.message+' — چند لحظه بعد دوباره تلاش کنید. هیچ داده ساختگی نمایش داده نمی‌شود.';}
+}
+async function solana(){
+ try{const endpoint='https://api.mainnet-beta.solana.com';const call=async(method)=>{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params:[]})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result};
+ const [slot,epoch]=await Promise.all([call('getSlot'),call('getEpochInfo')]);$('slot').textContent=slot.toLocaleString('en-US');$('epoch').textContent=epoch.epoch.toLocaleString('en-US');const p=epoch.slotIndex/epoch.slotsInEpoch*100;$('progress').textContent=p.toFixed(1)+'%';$('progressbar').style.width=p+'%';$('rpcstatus').textContent='پاسخ RPC عمومی با موفقیت دریافت شد.';
+ }catch(e){$('rpcstatus').textContent='اطلاعات شبکه فعلاً در دسترس نیست: '+e.message;$('slot').textContent='—';$('epoch').textContent='—';}
+}
+async function refresh(){await Promise.all([market(),solana()])}
+$('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,60000);
+</script>
+</body></html>
