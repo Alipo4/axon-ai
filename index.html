@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>AXON AI — Market Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101827;--line:#233149;--muted:#91a0b7;--text:#eef4ff;--cyan:#5de0d2;--green:#57d69a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#14243a 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.brand{font-size:25px;font-weight:800;letter-spacing:2px}.brand span{color:var(--cyan)}.sub,.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--cyan);font-size:12px}
+h1{font-size:clamp(24px,4vw,36px);margin:14px 0 5px}.intro{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#121d2d,#0d1522);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.label{color:var(--muted);font-size:13px}.value{font-size:23px;font-weight:750;margin:9px 0 4px;direction:ltr;text-align:right}.change{font-size:13px;direction:ltr;text-align:right}.up{color:var(--green)}.down{color:var(--red)}
+.section{margin-top:18px}.section h2{font-size:18px;margin:0 0 12px}.wide{grid-column:span 2}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.list{display:grid;gap:9px}.coin{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #1d2a3d}.coin:last-child{border:0}.coin b{font-weight:650}.coin span{direction:ltr;text-align:left}.status{font-size:12px;color:var(--muted)}button{background:#173044;border:1px solid #31536a;color:var(--text);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}button:active{transform:scale(.98)}canvas{width:100%;height:210px;display:block}.notice{margin-top:16px;padding:13px 15px;border:1px solid #51452a;background:#211d13;color:#e8d5a6;border-radius:12px;font-size:13px;line-height:1.8}.foot{color:var(--muted);font-size:12px;margin:18px 0 8px;line-height:1.8}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}}@media(max-width:430px){.wrap{padding:14px}.value{font-size:19px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">AXON <span>AI</span></div><div class="sub">Market Intelligence • نسخه آزمایشی وب</div></div><div class="row"><span class="pill">فقط داده‌خوانی | بدون معامله</span><button id="refresh">به‌روزرسانی</button></div></header>
+<h1>داشبورد هوشمند بازار</h1><p class="intro">نمایش داده‌های عمومی بازار و شبکه سولانا؛ اطلاعات فقط در صورت دریافت موفق از منبع نمایش داده می‌شوند.</p>
+<section class="grid">
+<div class="card"><div class="label">قیمت SOL</div><div class="value" id="sol-price">—</div><div class="change" id="sol-change">در انتظار داده…</div></div>
+<div class="card"><div class="label">قیمت BTC</div><div class="value" id="btc-price">—</div><div class="change" id="btc-change">در انتظار داده…</div></div>
+<div class="card"><div class="label">قیمت ETH</div><div class="value" id="eth-price">—</div><div class="change" id="eth-change">در انتظار داده…</div></div>
+<div class="card"><div class="label">آخرین به‌روزرسانی</div><div class="value" id="updated" style="font-size:17px">—</div><div class="status" id="market-status">اتصال بررسی نشده</div></div>
+<div class="card wide"><div class="row"><h2>نمودار قیمت SOL • ۷ روز</h2><span class="status" id="chart-status">CoinGecko</span></div><canvas id="chart" width="800" height="240"></canvas></div>
+<div class="card wide"><h2>بازار رمزارزها</h2><div class="list" id="markets"><div class="status">در انتظار دریافت داده واقعی…</div></div></div>
+<div class="card"><h2>وضعیت شبکه سولانا</h2><div class="list"><div class="coin"><b>Slot</b><span id="slot">—</span></div><div class="coin"><b>Epoch</b><span id="epoch">—</span></div><div class="coin"><b>وضعیت RPC</b><span id="rpc-status">در انتظار</span></div></div></div>
+<div class="card"><h2>عرضه SOL</h2><div class="value" id="supply">—</div><div class="status">داده عمومی از Solana RPC</div></div>
+</section>
+<div class="notice">این نسخه یک داشبورد اطلاعاتیِ فقط‌خواندنی است. هیچ حساب معاملاتی متصل نمی‌شود و هیچ سفارش یا معامله‌ای ثبت نمی‌کند. داده‌ها ممکن است به‌دلیل محدودیت API یا اینترنت در دسترس نباشند؛ در این حالت مقدار ساختگی نمایش داده نمی‌شود.</div>
+<p class="foot">منابع: CoinGecko Public API و Solana Mainnet RPC. این نسخه به سرور اختصاصی نیاز ندارد؛ دسترسی و محدودیت سرویس‌های عمومی تابع شرایط همان ارائه‌دهندگان است. کلید خصوصی یا رمز حساب را در این سایت وارد نکنید.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n<1?5:2}).format(n);
+function change(el,n){el.textContent=(n>0?'+':'')+n.toFixed(2)+'%';el.className='change '+(n>=0?'up':'down')}
+async function markets(){const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana,bitcoin,ethereum&price_change_percentage=24h');if(!r.ok)throw Error('Market API '+r.status);const a=await r.json();if(!Array.isArray(a)||!a.length)throw Error('No market data');const map={solana:'sol',bitcoin:'btc',ethereum:'eth'};a.forEach(c=>{let k=map[c.id];$(''+k+'-price').textContent=money(c.current_price);change($(k+'-change'),c.price_change_percentage_24h||0)});$('markets').innerHTML=a.map(c=>`<div class="coin"><b>${c.name} (${c.symbol.toUpperCase()})</b><span>${money(c.current_price)}</span><span class="${(c.price_change_percentage_24h||0)>=0?'up':'down'}">${(c.price_change_percentage_24h||0).toFixed(2)}%</span></div>`).join('');$('updated').textContent=new Date().toLocaleTimeString('fa-IR');$('market-status').textContent='داده زنده دریافت شد'}
+function draw(points){const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);if(!points?.length){ctx.fillStyle='#91a0b7';ctx.fillText('داده نمودار در دسترس نیست',20,35);return}let vals=points.map(p=>p[1]),lo=Math.min(...vals),hi=Math.max(...vals),pad=22;ctx.strokeStyle='#233149';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=pad+i*(h-2*pad)/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke()}ctx.strokeStyle='#5de0d2';ctx.lineWidth=3;ctx.beginPath();points.forEach((p,i)=>{let x=pad+i*(w-2*pad)/(points.length-1),y=h-pad-(p[1]-lo)/(hi-lo||1)*(h-2*pad);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+async function chart(){try{let r=await fetch('https://api.coingecko.com/api/v3/coins/solana/market_chart?vs_currency=usd&days=7');if(!r.ok)throw Error();let d=await r.json();draw(d.prices);$('chart-status').textContent='۷ روز اخیر • دریافت شد'}catch(e){draw([]);$('chart-status').textContent='داده نمودار دریافت نشد'}}
+async function rpc(method,params=[]){let r=await fetch('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});if(!r.ok)throw Error();let j=await r.json();if(j.error)throw Error();return j.result}
+async function solana(){try{let [s,e,v]=await Promise.all([rpc('getSlot'),rpc('getEpochInfo'),rpc('getSupply')]);$('slot').textContent=Number(s).toLocaleString('en-US');$('epoch').textContent=Number(e.epoch).toLocaleString('en-US');$('supply').textContent=(v.value.total/1e9).toLocaleString('en-US',{maximumFractionDigits:2})+' SOL';$('rpc-status').textContent='متصل'}catch(e){$('rpc-status').textContent='در دسترس نیست'}}
+async function refresh(){ $('market-status').textContent='در حال دریافت…';try{await markets()}catch(e){$('market-status').textContent='دریافت ناموفق؛ بعداً دوباره تلاش کنید';['sol','btc','eth'].forEach(k=>{$(k+'-price').textContent='—';$(k+'-change').textContent='داده موجود نیست'})}$('updated').textContent=new Date().toLocaleTimeString('fa-IR');await Promise.all([chart(),solana()])}
+$('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,60000);
+</script></body></html>
